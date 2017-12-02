@@ -404,7 +404,7 @@ time you run you will see the same default configuration. If all goes well
 HousePanel will then render the page and display it to you. It will look
 something like:<br/><br/>
 
-<div><img src="kitchen.png" alt=""/></div>
+<div>![kitchen](HousePanel/docs/kitchen.png)</div>
 
 If you are curious how HousePanel decides what thing to put in which room by
 default, here is how it does it. First, HP creates seven default rooms 
