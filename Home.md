@@ -891,21 +891,14 @@ how all tiles are organized and accounted for. All tiles on the
 HousePanel webpage follow the following template:
 
 <blockquote><pre>
-
 &lt;div id="t-<b>n</b>" class="thing <b>type</b>-thing">
-  
-    &lt;div id="s-<b>n</b>" class="thingname <b>type</b>">
-        tilename
-    &lt;/div>
-
-    <b>Loop i = 1 to N (</b>
-      &lt;div id="a-<b>n</b>-<b>subitem[i]</b>" class="<b>type names[i] {subitem[i]} {status[i]}</b>" >
-         content {status[i]}
-      &lt;/div>
-    <b>)</b>
-
+&lt;div id="s-<b>n</b>" class="thingname <b>type</b>"> tilename &lt;/div>
+<b>Loop i = 1 to N (</b>
+  &lt;div id="a-<b>n</b>-<b>subitem[i]</b>" class="<b>type names[i] {subitem[i]} {status[i]}</b>" >
+    content {status[i]}
+  &lt;/div>
+<b>)</b>
 &lt;/div>
-
 </pre></blockquote>
 
 I know this looks intimidating, but it will make sense as we go through
