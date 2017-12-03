@@ -476,7 +476,7 @@ in the lower left corner of the page. This will load a page with a
 two-dimensional matrix of all your things and all you rooms that looks
 like this:<br/><br/>
 
-<div><img src="options.png" alt="options" /></div>
+<div><img src="/open-dash/HousePanel/blob/master/docs/options.png?raw=true" alt="options" /></div>
 
 Everywhere you see a check mark, that means the thing of that "row" will
 be shown in the room of that "column". You can add or remove a check
