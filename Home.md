@@ -54,7 +54,15 @@ of modern web browsers. Under the hood we use jQuery to make this efficient. Thi
 number of user pages can be displayed, and on each page, any number of "things" can be shown
 and controlled. Later in this document we will explain how to customize the names of pages and
 the number of pages used. The default is 6 pages and each page has a fixed name. Pages can be
-easily renamed from within the web app. We will show how to do this later.
+easily renamed from within the web app. We will show how to do this later.<br /><br />
+
+Finally, for advanced users HousePanel is a highly flexible API that can
+serve as a web service to access your smart home devices from anywhere. This feature
+requires users to make intelligent decisions about the tradeoff between ease of
+use and security. By default, using this capability requires each API call to include multiple
+fairly complex URL-encoded security codes. HP can be set up to override
+this by hard coding these codes into the configuration file. Instructions for doing this
+are in the advanced section of this Wiki.
 
 <h2>Requirements - What You Need to Use HousePanel</h2>
 HousePanel is a web application written in PHP and Javascript that is 
@@ -159,21 +167,21 @@ search for "curl". You should find a line that loads the curl library. Sometimes
 that line is commented out with a "#" in the first column. If you have that
 activate the loading of the curl library by uncommenting that line.<br/><br/>
 
-Finally, restart Apache using <span class="var">sudo service apache2 restart</span>
+Finally, restart Apache using sudo service apache2 restart
 
 <h2>Testing your PHP Web Server</h2>
 Before proceeding I highly recommend that you test your web server
 and confirm that it works with PHP and cUrl. To do that create a simple file with
 just the following in it:<br/>
 <blockquote><pre>
-    <?php 
+    &lt;?php 
     phpinfo();
 </pre></blockquote>
 Save this file to phpinfo.php and upload it to your server. Open a browser
 and point it to this file. For example, let's assume you are using a
 rPi on static IP address 192.168.1.50 and your HP is installed in /housepanel
 then you would browse over to: 
-<span class="var">http://192.168.1.50/housepanel/phpinfo.php</span><br/><br/>
+http://192.168.1.50/housepanel/phpinfo.php<br/><br/>
 
 If things are working you should see a PHP information page returned. Scroll
 down and look for a section named cUrl to see if it is activated. The HP distribution
@@ -195,7 +203,7 @@ Unfortunately I was not able to get the SmartThings IDE option to work with my a
 so you will have to install this manually. 
 First, go to the Open-Dash GitHub account at 
 <a href="http://github.com/open-dash/HousePanel">http://github.com/open-dash/HousePanel</a>
-and open the <span class="var">HousePanel.groovy file</span>.
+and open the HousePanel.groovy file.
 With this file open click on the "raw" icon in the upper right corner.
 This will open a window showing just the "raw" lines of code. Copy the entire file
 to the clipboard using Control-A or Command-A on mac, then Control-C or Command-C on a mac.
@@ -217,8 +225,8 @@ help make HousePanel get much better over time.<br/><br/>
 Before you leave the ST IDE, you will need to 
 enable OAUTH2 in the IDE app settings. To do this, select App Settings
 and turn on OAUTH2 in the options. This will reveal two long strings 
-of data called <span class="var">CLIENT_ID</span> and 
-<span class="var">CLIENT_SECRET</span>. 
+of data called CLIENT_ID and 
+CLIENT_SECRET. 
 These values are important and must be copied and saved for use in the
 next step when you are configuring your web server.
 
@@ -299,7 +307,7 @@ assuming your directory name is /housepanel. If you are using Option 2
 then your local web server configuration tool should be used to set
 the directory to read/write. If you are using Option 3 - Raspberry Pi - then your
 best option is to SSH over to the Raspberry Pi and then use the Linux
-command <span class="var">"chmod 666 /var/www/htdocs/housepanel"</span>. Replace the directory name
+command "chmod 666 /var/www/htdocs/housepanel". Replace the directory name
 here with where your Apache stores html files and the name of the
 directory where you installed the HousePanel files.
 
@@ -391,7 +399,7 @@ What happens next is control is returned to HousePanel and the app starts by
 reading all things and their states that you selected. It then assigns unique
 ID numbers to each thing, it automatically organizes each thing selected into
 one of several pre-defined Rooms. That information is then saved in a file
-called <span class="var">hmoptions.cfg</span> that is saved on your 
+called hmoptions.cfg that is saved on your 
 server. In our example case, it
 will be stored in: "http://192.168.1.50/housepanel/hmoptions.cfg". As an aside,
 this is why you had to do the step of making your server directory Read/Write.
@@ -503,7 +511,7 @@ upload them when you are ready to your server. If you are using NetBeans then
 that IDE can handle uploads for you automatically if you set up the project
 files with your FTP username and password. Doing this is beyond the scope of
 this Wiki but you can find instructions in the NetBeans help file. To begin
-customizing open the <span class="filename">housepanel.css</span> file into your
+customizing open the <span class="filename">housepanel.css file into your
 editor. That file will have many well designed defaults for most types of
 HTML classes and tags that you will find in the displayed webpage. In the
 following sections we define how you would alter these settings.
@@ -566,7 +574,7 @@ and upload it to your server and refer to it in the above section of the CSS.
 
 <h3>Default Thing Styling</h3>
 All things displayed in HousePanel inherit the syling tied to the
-<span class="var">&lt;div class="thing"></span> tag style. 
+&lt;div class="thing"> tag style. 
 The default should look something like this:<br/>
 
 <blockquote><pre>
@@ -650,7 +658,7 @@ and music thing tiles. The difference is that these tile types involve
 more complex multi-part elements. The important thing to note is that each individual
 element can be styled individually or all of them can be styled using the master
 div information that wraps around the entire tile. For thermostats, the 
-master div information is tagged with <span class="var">div.thing.thermostat-thing</span> 
+master div information is tagged with div.thing.thermostat-thing 
 following a similar pattern as the simpler tiles. This applies to all complex
 tiles such as Music and Weather tiles. 
 The following styling from the default file presents the temperature
@@ -688,7 +696,7 @@ Blanks are just that - blank. They are used as spacers. Four blanks
 are provided that can be added to any page using the Options feature
 described previously. All blanks are styled as transparent in a
 standard tile size. The div tag used to style all blanks is
-<span class="var">div.thing.blank-thing</span> so this div can be 
+div.thing.blank-thing so this div can be 
 styled to make blanks look differently. For example, one might want
 to use blanks as dividing lines to separate tiles into sections.
 Four different blank sizes are provided under the names
@@ -718,23 +726,23 @@ can be driven by how many of them you include on any given page.
 The clock special thing is a digital clock tile that by default shows
 the day of the week, the date in MMM dd, yyyy format, and the time
 in hh:mm AM/PM format. The overall clock tile can be styled by modifying
-the div tag <span class="var">div.thing.clock-thing</span>. By default this
+the div tag div.thing.clock-thing. By default this
 element is styled to be a 246x160 blue tile but it need not be.  
 All three sub-items can be styled using the tags:
-<span class="var">div.clock.weekday</span>, 
-<span class="var">div.clock.date</span>, and 
-<span class="var">div.clock.time</span> respectively.
+div.clock.weekday, 
+div.clock.date, and 
+div.clock.time respectively.
 Unfortunately the actual format of the sub-item fields cannot be modified, but
 their font, color, size, and placement are all fair game. The overall
 tile size can be styled using div.thing.clock-thing. Finally
 this tile has a name bar just like all others, but by default it is
 hidden. It can be displayed and uniquely styled using the tag name of
-<span class="var">div.thingname.clock</span>.
+div.thingname.clock.
 
 <h3>Image Tiles</h3>
 Four place-holder image tiles are provided for end-user unique styling.
 These tiles are named "img1" through "img4" and are styled using
-the div tag <span class="var">div.thing.image-thing</span>. By default
+the div tag div.thing.image-thing. By default
 this styling is a double-wide tile that forces the image to stretch
 to fill the tile (using background-size: cover). Each individual
 image tile is where one would provide the online asset containing
@@ -756,7 +764,7 @@ Four mode tiles are provided that each can be used to show the
 current state of the SmartThings location. This will be one of
 the modes defined by the user in  the SmartThings app, such as
 Home, Away, or Night. Mode tiles can be styled by modifying
-the div tag <span class="var">div.thing.mode-thing</span>. 
+the div tag div.thing.mode-thing. 
 There are four mode tiles that parallel the naming convention
 used for blank tiles: mode1x1, mode1x2, mode2x1, and mode2x2.
 The default sizes are the same as their equivalent blank defaults.
@@ -784,8 +792,8 @@ be one weather tile. This one weather tile can be displayed in any
 or all rooms. It can look different in each room because each room
 is wrapped with a room "div" tag that can be used as a qualifier.
 The overall weather block is styled using the tags
-<span class="var">div.thing.weather-thing</span> and 
-<span class="var">div.weather</span><br/><br/>
+div.thing.weather-thing and 
+div.weather<br/><br/>
 
 Weather tiles have many sub-items and each one can be uniquely styled.
 The code block below is from the default CSS file showing just
@@ -1007,14 +1015,14 @@ The file looks like this.
 <blockquote><pre>
 { "rooms": 
   {
-    <span class="var">"Kitchen"</span>:0, 
-    <span class="var">"FamilyRoom"</span>:1, 
-    <span class="var">"LivingRoom"</span>:2, 
-    <span class="var">"Office"</span>:3,
-    <span class="var">"Bedrooms"</span>:4, 
-    <span class="var">"Outside"</span>:5,
-    <span class="var">"Thermostats"</span>:6, 
-    <span class="var">"Music"</span>:7
+    "Kitchen":0, 
+    "FamilyRoom":1, 
+    "LivingRoom":2, 
+    "Office":3,
+    "Bedrooms":4, 
+    "Outside":5,
+    "Thermostats":6, 
+    "Music":7
   },
 
   "index": 
@@ -1032,17 +1040,18 @@ The file looks like this.
 
   "things":
   {
-    <span class="var">"Kitchen"</span>:[113,107,193,47,16,50,25,79,87,104,103,139,109,102,168],
-    <span class="var">"LivingRoom"</span>:[0,2,5,11,12,29,32,41,45,52,53,58,59,76,78,82,84,91,92],
-    <span class="var">"FamilyRoom"</span>:[1,27,30,34,39,42,54,57,83,88,99],
-    <span class="var">"Outside"</span>:[7,14,20,23,33,35,36,37,38,46,56,61,65,78,91,118,119,169,170],
-    <span class="var">"Office"</span>:[10,44,80,101,131],
-    <span class="var">"Bedrooms"</span>:[24,28,33,17,43,48,51,56,85,86,89,90,167],
-    <span class="var">"Music"</span>:[60,63,64,68,70,99,100,101,166],
-    <span class="var">"Thermostats"</span>:[102,167,168]
+    "Kitchen":[113,107,193,47,16,50,25,79,87,104,103,139,109,102,168],
+    "LivingRoom":[0,2,5,11,12,29,32,41,45,52,53,58,59,76,78,82,84,91,92],
+    "FamilyRoom":[1,27,30,34,39,42,54,57,83,88,99],
+    "Outside":[7,14,20,23,33,35,36,37,38,46,56,61,65,78,91,118,119,169,170],
+    "Office":[10,44,80,101,131],
+    "Bedrooms":[24,28,33,17,43,48,51,56,85,86,89,90,167],
+    "Music":[60,63,64,68,70,99,100,101,166],
+    "Thermostats":[102,167,168]
   },
 
-  "skin":<span class="var">"skin-housepanel"</span>
+  "skin":"skin-housepanel"
+  "kiosk":"false"
 }    
 </pre></blockquote>
     
@@ -1131,12 +1140,33 @@ The page returned will look something like this:
 
 <p><img width="690" src="https://cdn-enterprise.discourse.org/smartthings/uploads/default/original/3X/8/3/832dc973336c5c7ea6c67df41e85d00055699a67.png"></p>
 
-If you authenticated HousePanel on the same computer that you plan to make
-the API calls from, then you are all set and can skip the next section.
-Otherwise, keep reading. 
+<h2>HousePanel API Syntax</h2>
+The full syntax for calling the HousePanel API is:
+
+<blockquote><pre>
+yoururl/housepanel.php?useajax=[doquery|doaction]&hmtoken=xxxx&hmendpoint=zzzz&
+  id=abcd&type=thetype&value=thevalue&attr=theattr
+</pre></blockquote>
+
+where, <br />
+
+<ul>
+<li> either doquery or doaction must be provided
+<li> xxxx is the full access_token returned by the useajax=showid call above
+<li> zzzz is the full endpt returned by the useajax=showid call above
+<li> thetype is the type of thing, such as switch, motion, contact, thermostat, etc
+<li> thevalue is a command such as on or off typically
+<li> theattr is a settings value such as a number when dimming lights
+</ul>
+
+If you are fine with providing the access token and endpoint information 
+as command line parameters, or if you authenticated HousePanel on the same 
+computer that you plan to make API calls from (in which case you can skip
+providing these parameters as they will be read from a Cookie), 
+then you are all set and can skip the next section. Otherwise, keep reading. 
 
 <h2>Hard Coded Authentication</h2>
-Before you can make API calls your computer must be
+To simplify the API calls your computer can either be previously
 authenticated and have the ability to save cookies. If this is not possible
 you can save your authentication information in the clientinfo.php 
 configuration file described earlier in the Wiki. The last section of that file 
