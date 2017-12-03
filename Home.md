@@ -230,7 +230,7 @@ In this step you will install the PHP application by copying the
 files from the following GitHub into a directory of your choice:
 <blockquote>
     <pre>
-    <a href="http://github.com/open-dash/HousePanel/hpanel-server">http://github.com/kewashi/hpanel-server</a>
+    <a href="http://github.com/open-dash/HousePanel">http://github.com/open-dash/HousePanel</a>
     </pre>
 </blockquote>
 A typical place would be in its own directory called /housepanel. Be sure 
@@ -476,7 +476,7 @@ in the lower left corner of the page. This will load a page with a
 two-dimensional matrix of all your things and all you rooms that looks
 like this:<br/><br/>
 
-<div><img src="options.png" alt="options" /></div>
+<div><img src="/open-dash/HousePanel/blob/master/docs/options.png?raw=true" alt="options" /></div>
 
 Everywhere you see a check mark, that means the thing of that "row" will
 be shown in the room of that "column". You can add or remove a check
