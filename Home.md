@@ -1058,9 +1058,29 @@ a re-read of your things and the room configuration. The easiest way
 to do this is to load the page with the following:
 
 <blockquote><pre>
-www.yourwebpage.com/housepanel.php?code=reset
+www.yourwebpage/housepanel.php?useajax=showoptions
 </pre></blockquote>
 
-You will have to reauthenticate and then your new room setup will be active.
+This will force open the options page which in turn forces the app to
+re-load all of your rooms and things, so your new room setup will be active.
+
+<h2>Kiosk Mode</h2>
+To run HousePanel in Kiosk mode, first you will need to download a good
+kiosk mode browser. I like the 
+<a href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwjNtJujjO7XAhWH3oMKHXYUAE8QFgguMAA&url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dde.ozerov.fully%26hl%3Den&usg=AOvVaw1sb1EFJxp9AgPk5En_6jIc">
+Fully Kiosk</a> browser for Android tablets. For iOS iPAD tablets you will
+have to research other options. You can also use Safari to then put the
+page on the iOS desktop to create a Kiosk effect. Once you have that then
+turning on kiosk mode will remove the Options button from the bottom of the
+options page. On the options page, type in "true" for the kiosk option text.
+Only this word "true" will be recognized to turn on kiosk mode. Any other word
+will leave the Options button active. Be aware that once you turn kiosk mode
+on the only way to turn it back off is to force HousePanel to display the
+options page again using the same method described above. Again, this is:
+
+<blockquote><pre>
+www.yourwebpage/housepanel.php?useajax=showoptions
+</pre></blockquote>
+
 
 </div>
