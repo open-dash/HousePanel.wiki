@@ -892,17 +892,17 @@ HousePanel webpage follow the following template:
 <blockquote>
 <pre>
 
-&lt;div id="t-<span class="var">n</span>" class="thing <span class="var">type</span>-thing">
+&lt;div id="t-<b>n</b>" class="thing <b>type</b>-thing">
   
-    &lt;div id="s-<span class="var">n</span>" class="thingname <span class="var">type</span>">
+    &lt;div id="s-<b>n</b>" class="thingname <b>type</b>">
         tilename
     &lt;/div>
 
-    <strong>Loop i = 1 to N (</strong>
-      &lt;div id="a-<span class="var">n</span>-<span class="var">subitem[i]</span>" class="<span class="var">type {subitem[i]} {status[i]} names[i]</span>" >
+    <b>Loop i = 1 to N (</b>
+      &lt;div id="a-<b>n</b>-<b>subitem[i]</b>" class="<b>type names[i] {subitem[i]} {status[i]}</b>" >
          content {status[i]}
       &lt;/div>
-    <strong>)</strong>
+    <b>)</b>
 
 &lt;/div>
 
@@ -910,25 +910,61 @@ HousePanel webpage follow the following template:
 </blockquote>
 
 I know this looks intimidating, but it will make sense as we go through
-each element and the nomenclature. First, everything in <span class="var">green italics</span> is
+each element and the nomenclature. First, everything in 
+<strong>bold</strong> (except the Loop = 1 to N) is
 a variable that changes with each thing and sub-item. 
-Second, the <span class="var">type</span>
+Second, the <strong>type</strong>
 variable is the type of the thing, such as switch, switchlevel, contact,
 thermostat, weather, or piston. Third, everything 
 inside of curly backets { } is optional and may not be present at all.
 The rules for what shows up in the file and what doesn't are as follows:<br/><br/>
 
-The {subitem[i]} parameter is shown if it is a different word than the thing "type".
-This is because the thing type is already included in the class name
-so this avoids listing it twice. The word "value" is also skipped if
-it is the first sub-type. This is done because subitems named "value"
-only happen when there is one and only one sub-type. The {status[i]}
-value is shown if it is a single state word such as "on", "closed",
-or "locked". Multiple state values are not listed in the class. This
+The {names[i]} parameter included in the class name 
+represents the first three whole words taken from the name of
+the thing.  For exmaple if I have a switch named "Kitchen Table Lamp Upstairs"
+then the class for this item will include the words "kitchen", "table",
+and "lamp" -- but not the word "upstairs". All words are converted to lower case.<br /><br />
+
+The {subitem[i]} parameter is shown if and only if it is a different 
+word than the thing "type". This is because the thing type is already 
+included in the class name so this avoids listing it twice. 
+The word "value" is also skipped if it is the first sub-type. 
+This is done because subitems named "value" only happen when there is one 
+and only one sub-type. 
+
+The {status[i]} value is shown if it is a single state word such as "on", "closed",
+or "locked". Multiple state values like song titles are not listed in the class. This
 treatment is used to allow state-specific styling as described earlier.
 For example, switches that are "on" will have the word "on" included
 in the class name so that can be used to make on switches look different
 than off switches. <br/><br/>
+
+For example, the full class name of a switch named "Kitchen Table Lamp" 
+that happens to be on will be "div.switch.kitchen.table.lamp.on".
+If this same light is a dimmer of type switchlevel, the subitem representing
+the switch itself will have a class name of 
+"div.switchlevel.kitchen.table.lamp.switch.on". Note the addition
+of the word switch. This is the subitem in the switchlevel thing.
+The same "switch" word also existed as a sub-item in the switch thing
+but it didn't get listed twice because the sub-item matched the type
+so it was skipped.<br /><br />
+
+An important side-note about switchlevel things. The level
+sub-item is rendered as multi-part content. Each level sub-item is block
+looks as follows:
+
+<blockquote><pre>
+
+    &lt;div class="switchlevel level">
+        &lt;div aid="n" subid="level" class="level-dn">&lt;/div>
+        &lt;div aid="n" subid="level" class="level-val office main" id="a-n-level">75&lt;/div>
+        &lt;div aid="n" subid="level" class="level-up">&lt;/div>
+    &lt;/div>
+
+</pre></blockquote>
+
+The styling of the div.switchlevel.level block by default includes a graphical
+icons indicating up and down.<br /><br />
 
 The Loop statement is intended to indicate that there are
 potentially multiple "N" blocks that follow the shown template.
@@ -937,18 +973,6 @@ one sub-item is the switch and a second sub-item is the level. The
 third sub-item is an indicator light that is hidden by default.
 More complex tiles like Weather tiles have 
 more sub-items so N will be larger.<br/><br/>
-
-The {names[i]} parameter included in the class name deserves special mention.
-This represents the first three whole words taken from the name of
-the thing. For exmaple if I have a switch named "Kitchen Table Lamp Upstairs"
-then the class for this item will include the words "kitchen", "table",
-and "lamp" -- but not the word "upstairs". The full class name if the
-switch is on will be "div.switch.kitchen.table.lamp.on". Now if we
-assume this same thing is a dimmer switchlevel thing, the second subitem
-of type level will add the subtype "level" to the class making the full
-class name "div.switch.level.kitchen.table.lamp.on". Note that in our first
-example of a non-dimmer regular switch, the word switch didn't get listed
-twice because the sub-item matched the type and it was skipped.<br/><br/>
 
 Finally, the parameter "n" shown in the template is a unique number
 assigned to every visible element on screen. This is the number that
