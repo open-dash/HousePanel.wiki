@@ -947,11 +947,11 @@ looks as follows:
 
 <blockquote><pre>
 
-    &lt;div class="switchlevel level">
-        &lt;div aid="n" subid="level" class="level-dn">&lt;/div>
-        &lt;div aid="n" subid="level" class="level-val office main" id="a-n-level">75&lt;/div>
-        &lt;div aid="n" subid="level" class="level-up">&lt;/div>
-    &lt;/div>
+&lt;div class="switchlevel level">
+  &lt;div aid="n" subid="level" class="level-dn">&lt;/div>
+  &lt;div aid="n" subid="level" class="level-val office main" id="a-n-level">75&lt;/div>
+  &lt;div aid="n" subid="level" class="level-up">&lt;/div>
+&lt;/div>
 
 </pre></blockquote>
 
