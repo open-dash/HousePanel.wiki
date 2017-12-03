@@ -1081,6 +1081,3 @@ options page again using the same method described above. Again, this is:
 <blockquote><pre>
 www.yourwebpage/housepanel.php?useajax=showoptions
 </pre></blockquote>
-
-
-</div>
