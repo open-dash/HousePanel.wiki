@@ -166,7 +166,7 @@ Before proceeding I highly recommend that you test your web server
 and confirm that it works with PHP and cUrl. To do that create a simple file with
 just the following in it:<br/>
 <blockquote><pre>
-    &lt;?php 
+    <?php 
     phpinfo();
 </pre></blockquote>
 Save this file to phpinfo.php and upload it to your server. Open a browser
@@ -474,7 +474,8 @@ in the lower left corner of the page. This will load a page with a
 two-dimensional matrix of all your things and all you rooms that looks
 like this:<br/><br/>
 
-<div><img src="/open-dash/HousePanel/blob/master/docs/options.png?raw=true" alt="options" /></div>
+<div><img src="/open-dash/HousePanel/blob/master/docs/options.png?raw=true"></div>
+<div><img src="options.png"></div>
 
 Everywhere you see a check mark, that means the thing of that "row" will
 be shown in the room of that "column". You can add or remove a check
@@ -889,7 +890,7 @@ To understand how this works it is best to start with defining
 how all tiles are organized and accounted for. All tiles on the 
 HousePanel webpage follow the following template:
 
-<blockquote>
+<blockquote><pre>
 
 &lt;div id="t-<b>n</b>" class="thing <b>type</b>-thing">
   
@@ -905,7 +906,7 @@ HousePanel webpage follow the following template:
 
 &lt;/div>
 
-</blockquote>
+</pre></blockquote>
 
 I know this looks intimidating, but it will make sense as we go through
 each element and the nomenclature. First, everything in 
