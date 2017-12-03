@@ -230,7 +230,7 @@ In this step you will install the PHP application by copying the
 files from the following GitHub into a directory of your choice:
 <blockquote>
     <pre>
-    <a href="http://github.com/open-dash/HousePanel/hpanel-server">http://github.com/kewashi/hpanel-server</a>
+    <a href="http://github.com/open-dash/HousePanel">http://github.com/open-dash/HousePanel</a>
     </pre>
 </blockquote>
 A typical place would be in its own directory called /housepanel. Be sure 
