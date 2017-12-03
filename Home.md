@@ -1,9 +1,6 @@
-<div class="main">
-<div class="center">
-    <h1>House Panel</h1>
-    <p>House Panel Open Source Web App for SmartThings<br/>
-    <i>Ken Washington  (c) 2017</i></p>
-</div>
+<h1>House Panel</h1>
+<p>House Panel Open Source Web App for SmartThings<br/>
+<i>Ken Washington  (c) 2017</i></p>
 
 <h1>Introduction</h1>
 HousePanel (HP) is the highly customizable open source
@@ -404,7 +401,8 @@ time you run you will see the same default configuration. If all goes well
 HousePanel will then render the page and display it to you. It will look
 something like:<br/><br/>
 
-<div><img src="/open-dash/HousePanel/blob/master/docs/kitchen.png?raw=true" alt="kitchen.png"></div>
+<div><img src="/open-dash/HousePanel/blob/master/docs/kitchen.png?raw=true"></div>
+<div><img src="kitchen.png"></div>
 
 If you are curious how HousePanel decides what thing to put in which room by
 default, here is how it does it. First, HP creates seven default rooms 
@@ -1058,7 +1056,7 @@ a re-read of your things and the room configuration. The easiest way
 to do this is to load the page with the following:
 
 <blockquote><pre>
-www.yourwebpage/housepanel.php?useajax=showoptions
+yoururl/housepanel.php?useajax=showoptions
 </pre></blockquote>
 
 This will force open the options page which in turn forces the app to
@@ -1079,5 +1077,180 @@ on the only way to turn it back off is to force HousePanel to display the
 options page again using the same method described above. Again, this is:
 
 <blockquote><pre>
-www.yourwebpage/housepanel.php?useajax=showoptions
+yoururl/housepanel.php?useajax=showoptions
 </pre></blockquote>
+
+<h1>Using HousePanel as a Web Service or EndPoint</h1>
+
+This section is for advanced users who want to use HousePanel as a web service
+to control their smart homes from other web or desktop applications.  
+The possibilities are quite endless when one enables this, but be warned that
+such endpoints if exposed to the open Internet would allow anyone
+to control your smart home, so care must be taken to protect against this.
+There is a tradeoff between ease of use and security here. The simplest approach
+is to place your HousePanel app on your home Intranet on the "safe" side of
+your router and firewall. Then you can feel free to enable the easy access options
+that will be explained below. But even then nothing is fully secure so an
+extra precaution one can use is to require the authentication variables to
+always be provided when using the end point. Then again this means that information
+is still traveling over your network, so even that isn't fully secure. The bottom
+line is this feature does create some risk so just be aware of that if you proceed.
+The reward for this nominal risk is a super rich API that can be called from
+just about any other application using simple REST endpoint calls.
+Let me reiterate this point, because it is quite profound! This feature will allow
+you to write a complex and rich application using modern scripting
+tools like Python to control your smart home. Keep reading to find out how.<br/><br/>
+
+<h2>Getting Access and Endpoint Information</h2>
+To use HousePanel as an EndPoint start by launching your browser and invoking:
+
+<blockquote><pre>
+yoururl/housepanel.php?useajax=showid
+</pre></blockquote>
+
+This will retrieve a page that gives you all the info you need to 
+make the web service call using tools like Python or an EventGhost script.
+
+The page returned will look something like this:
+
+<p><img width="690" src="https://cdn-enterprise.discourse.org/smartthings/uploads/default/original/3X/8/3/832dc973336c5c7ea6c67df41e85d00055699a67.png"></p>
+
+If you authenticated HousePanel on the same computer that you plan to make
+the API calls from, then you are all set and can skip the next section.
+Otherwise, keep reading. 
+
+<h2>Hard Coded Authentication</h2>
+Before you can make API calls your computer must be
+authenticated and have the ability to save cookies. If this is not possible
+you can save your authentication information in the clientinfo.php 
+configuration file described earlier in the Wiki. The last section of that file 
+looks as follows:
+
+<blockquote><pre>
+// provide the access_token and endpt values below if your browser does not support cookies
+// this can also be used to skip the authentication step if you are operating in a secure internal environment
+// *** WARNING *** do not do this if your website is exposed to the world and discoverable via search
+//                              doing so will enable anyone in the world to control your home
+// the access_token and endpt information can be obtained by going through authentication once
+// and then loading your webpage using mypanel.com/housepanel.php?useajax=showid
+// this will return a page with the access_point and endpt data plus other info about your devices
+define('USER_ACCESS_TOKEN',FALSE);
+define('USER_ENDPT',FALSE);
+define('USER_SITENAME',FALSE);
+</pre></blockquote>
+
+The information you need to include here is at the top of the page returned
+in the prior call using "?useajax=showid". Just copy and paste that information
+into the file above and re-upload it to your server. This will make the API 
+calls work from any computer that can access your HousePanel website. As an
+added bonus this will mean you will never have to re-authenticate, unless
+you ask it to from the Options page. If you change the groovy code in the
+SmartThings IDE you will need to update this information by call ?useajax=showid
+again.<br/>
+
+<h2>Calling the HousePanel API</h2>
+Once you have the endpoint info above and confirmed that your access information
+has been encoded either in a stored cookie or in the clientinfo.php file (see above),
+you are ready to use the API to turn on any switch, query any thing,
+or do any other action that HousePanel knows how to do. 
+There are two types of API calls: actions and queries. Actions are done
+using "useajax=doaction" and queries use "useajax=doquery". So one would
+use the API by submitting REST calls using strings that look like:<br/>
+
+
+<blockquote><pre>
+yoururl/housepanel.php?useajax=doaction?id=abcd1234...
+
+or
+
+yoururl/housepanel.php?useajax=doquery?id=abcd1234...
+</pre></blockquote>
+
+
+Of course you have to use the full id from the list returned by showid. 
+The first call will toggle the switch matching the id. 
+The second call will query any "thing" matching the id. 
+You can use locks, momentary buttons, contacts, thermostats, and anything else 
+supported by HousePanel in the above calls. The examples so far have all
+used GET but POST works equally well and is more secure as it does not
+visibly expose your endpoint information.<br/><br/>
+
+When you use doaction for something other than a switch you have to also supply 
+the "attr" and "value" variables. You can also provide a "type" variable
+to speed things up, but if omitted the code will figure out the type
+automatically. For example, dimmers are set using:
+
+<blockquote><pre>
+yoururl/housepanel.php?useajax=doaction?id=abcd1234&amp;value=on&amp;attr=40
+yoururl/housepanel.php?useajax=doaction?id=abcd1234&amp;amp;attr="level-dn"
+yoururl/housepanel.php?useajax=doaction?id=abcd1234&amp;amp;attr="level-up"
+yoururl/housepanel.php?useajax=doaction?id=abcd1234&type=switchlevel&amp;value=on&amp;attr=40
+</pre></blockquote>
+
+Example 1 will set a dimmer to the 40% level. Example 2 will dim the light
+by 5% and example 3 will raise the light level by 5%. Notice that we didn't
+have to tell HousePanel the type of thing - it figured that out automatically.
+Example 4 is identical to example 1 but will run slightly faster since it
+skips the autotype logic in the code. You will probably not notice the difference.
+Of course in all of these examples you have to supply the full and
+correct id number instead of the place-holders shown.<br /><br />
+
+Thermostat temperatures can be modified similarly as shown below:
+
+<blockquote><pre>
+yoururl/housepanel.php?useajax=doaction?id=abcd1234&amp;attr="heat-dn"
+yoururl/housepanel.php?useajax=doaction?id=abcd1234&amp;attr="heat-up"
+yoururl/housepanel.php?useajax=doaction?id=abcd1234&amp;attr="cool-dn"
+yoururl/housepanel.php?useajax=doaction?id=abcd1234&amp;attr="cool-up"
+yoururl/housepanel.php?useajax=doaction?id=abcd1234&amp;value=heat&amp;attr="72"
+yoururl/housepanel.php?useajax=doaction?id=abcd1234&amp;value=cool&amp;attr="76"
+yoururl/housepanel.php?useajax=doaction?id=abcd1234&amp;amp;value=heat
+</pre></blockquote>
+
+If you are using a browser or other tool that can read the REST response, you will receive
+a json string with the post-action status. The above examples performed on
+a light dimmer return a string like this: {"switch":"on","level":75}.<br/>
+
+More complex things return longer json strings. For example, a lock thing when
+queried using doquery will return something that looks like:
+
+<blockquote><pre>
+{"battery":83,"lock":"locked","codeChanged":"1 deleted",
+"lockCodes":"{\"3\":\"blahblah\",\"5\":\"blah2\",\"4\":\"blah3\"}",
+"scanCodes":"Complete","codeLength":null,"maxCodes":30,
+"maxCodeLength":null,"minCodeLength":null,"codeReport":"1",
+"checkInterval":3600,"DeviceWatch-DeviceStatus":null}
+</pre></blockquote>
+
+Thermostats will return the following type of result:
+
+<blockquote><pre>
+{"temperature":75,"heat":68,"cool":72,"thermofan":"fanAuto","thermomode":"cool","thermostate":"cooling"}
+</pre></blockquote>
+
+All things can be queried using doquery, but only types that can
+be clicked or tapped on in the HousePanel web app support doaction. 
+One important exception is motion sensors. To support the use case where one 
+might want to "fake" the activation of a motion sensor, the API supportsf
+sending "active" or "move" in the value parameter. This will set the
+motion device type to active. Any other value sent will set it to inactive.
+For this bit of magic to work, you must use a custom Motion Sensor device
+type for any motion sensor that you want to trick this way. The custom 
+device type is called MotionZwaveManual.groovy and is found in the main 
+folder of the HousePanel GitHub. Note that this only works on Zwave motion sensors
+so please don't try this on the SmartThings ZigBee based motion sensors. <br /><br />
+
+One of the exciting things about this feature is it enables one to control
+their smart home from apps like <a href="http://www.eventghost.net/">EventGhost</a>.
+With this feature you can now tie HousePanel to any event invoked by your PC 
+via the EventGhost application. For example, I use this to fake my office motion
+sensor to think I am moving around in my office when I am typing.<br /><br />
+
+If you are the adventurous type you can skip EventGhost and write your own 
+Python application that interacts with your Smart Home. For example, you
+can use the more flexible features of Python to write your own custom
+smart applications complete with any logic you like to control your home. For me
+I much prefer the logic and syntax of Python over Groovy so this will become
+my scripting tool of choice for implementing sophisticated smart home features.<br /><br/>
+
+The possibilities are endless.
