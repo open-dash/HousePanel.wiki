@@ -890,7 +890,6 @@ how all tiles are organized and accounted for. All tiles on the
 HousePanel webpage follow the following template:
 
 <blockquote>
-<pre>
 
 &lt;div id="t-<b>n</b>" class="thing <b>type</b>-thing">
   
@@ -906,7 +905,6 @@ HousePanel webpage follow the following template:
 
 &lt;/div>
 
-</pre>
 </blockquote>
 
 I know this looks intimidating, but it will make sense as we go through
