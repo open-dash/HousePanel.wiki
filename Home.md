@@ -1,10 +1,11 @@
 <h1>House Panel</h1>
 <p>House Panel Open Source Web App for SmartThings<br/>
-<i>Ken Washington  (c) 2017</i></p>
+<i>Ken Washington (@kewashi)  (c) 2017</i></p>
+<i>Version 1.47 19 Jan 2018</i>
 
 <h1>Introduction</h1>
 HousePanel (HP) is the highly customizable open source
-web application for accessing and
+web application dashboard for accessing and
 controlling a SmartThings equipped smart home from a Tablet, Computer, or even Smart Phone.
 HousePanel is the primary app of the 
 <a href="http://open-dash.com">Open-Dash</a> open source community.<br/><br/>
@@ -27,10 +28,10 @@ then you should read the final section of this Wiki on Advanced Applications of 
 HousePanel can display and/or control most types of things in the 
 SmartThings ecosystem, including:
 <ul>
-<li>switches <li>dimmers <li>momentary buttons <li>contact sensors
-<li>doors <li>thermostats <li>lights <li>locks 
-<li>motion sensors<li>bulbs <li>water sensors 
-<li>valves
+    <li>switches <li>dimmers <li>bulbs <li>lights 
+    <li>momentary buttons <li>contact sensors
+    <li>doors <li>thermostats <li>Temperature sensors <li>locks 
+    <li>motion sensors <li>water sensors <li>valves
 </ul>
 
 A number of special tiles are also supported, including: 
@@ -42,6 +43,7 @@ A number of special tiles are also supported, including:
 <li>routines
 <li>weather
 <li>WebCoRE pistons,
+<li>Video (experimental)
 </ul>
 
 Images can be any still or dynamically updated graphic that can be referenced
@@ -92,7 +94,7 @@ we will assume that the directory name is "housepanel". You can use any method y
 but the easiest is probably using a full-featured FTP program. An important step before proceeding
 is to set the permissions of that directory to enable write access. How this is done depends a lot on
 what type of server you are using. Most public web servers are Linux and Apache based in which case
-you can use chmod 666 on the directory. Some FTP programs will support this, others won't. You may need
+you can use chmod 777 on the directory. Some FTP programs will support this, others won't. You may need
 to use the file browser function of your web hosting service to change the permissions to "666" which means
 the owner, groups, and the world can read and write to the folder.<br/><br/>
 
@@ -307,7 +309,7 @@ assuming your directory name is /housepanel. If you are using Option 2
 then your local web server configuration tool should be used to set
 the directory to read/write. If you are using Option 3 - Raspberry Pi - then your
 best option is to SSH over to the Raspberry Pi and then use the Linux
-command "chmod 666 /var/www/htdocs/housepanel". Replace the directory name
+command "chmod 777 /var/www/htdocs/housepanel". Replace the directory name
 here with where your Apache stores html files and the name of the
 directory where you installed the HousePanel files.
 
@@ -321,8 +323,8 @@ and complete that step:<br/><br/>
     <li>Confirmed that cUrl is activated in your PHP
     <li>HousePanel.groovy installed in your SmartThings IDE with OAUTH2 activated
     <li>clientinfo.php file updated to include your CLIENT_ID and CLIENT_SECRET real information
-    <li>hpanel-server files uploaded to its own directory on your web server
-    <li>the directory above configured to read/write using "chmod 666 yourdirectory"
+    <li>open-dash/HousePanel files uploaded to its own directory on your web server
+    <li>the directory above configured to read/write using "chmod 777 yourdirectory"
     <li>Web browser with javascrpt and cookies enabled
 </ul><br/>
 
@@ -501,12 +503,28 @@ just for my thermostats. The following section explains how to do that.
 
 <h1>Customizing HousePanel</h1>
 
+<h2>Styline Things Using TileEdit</h2>
+Thanks to some amazing work done by @nitwit in the SmartThings community
+HousePanel can now be edited from the Options page by clicking on the Edit button
+for some tiles. For these tiles this action will bring up a self-explanatory
+dialog box that will allow users to select the on or off icon for that tile
+as well as the background color and text formatting. There is even a gradient
+background feature to add some flair to your tiles. The icon can be selected from
+your local subdirectory or it can be taken from the standard Smartthings library.
+We think you will enjoy tinkering with this feature. If you are more of a power
+user and want to fully control your own destiny, keep reading for how one would
+style the page using custom written CSS. One other thing is worth noting -- if you use
+this feature HP will create a file named "customtiles.css" containing the styling
+information selected in the dialog box. This file should not be edited directly.
+If you want to customize your setup, you should make those custom edits in
+the housepanel.css file in your skins directory following the instructions below.
+
 <h2>Styling Things Using CSS</h2>
 The most important type of customization is performed by either creating your
 own custom style sheet or editing the provided one in the "skin-housepanel"
 directory. When you unpack or clone the master source files this directory
 will exist underneath the master root location where you installed
-hpanel-server. It is best to keep a local copy of all files to edit and then
+HousePanel. It is best to keep a local copy of all files to edit and then
 upload them when you are ready to your server. If you are using NetBeans then
 that IDE can handle uploads for you automatically if you set up the project
 files with your FTP username and password. Doing this is beyond the scope of
@@ -759,6 +777,11 @@ the HousePanel app and in the same directory as the CSS file, but
 any valid Web URL can be provided here. The other three img tags
 can be similarly styled.
 
+There are some amazing example in the SmartThings community for how
+to customize the styling of img tags to do things ranging from
+live video feeds to 5-day forecasts. The sky is the limit. I encourage
+you to browse the forum to get ideas for taking your HP to new heights.
+
 <h3>Mode Tiles</h3>
 Four mode tiles are provided that each can be used to show the
 current state of the SmartThings location. This will be one of
@@ -896,11 +919,11 @@ while all other doors use a regular door icon. <br/><br/>
 
 To understand how this works it is best to start with defining 
 how all tiles are organized and accounted for. All tiles on the 
-HousePanel webpage follow the following template:
+HousePanel webpage follow the following template. 
 
 <blockquote><pre>
-&lt;div id="t-<b>n</b>" class="thing <b>type</b>-thing">
-&lt;div id="s-<b>n</b>" class="thingname <b>type</b>"> tilename &lt;/div>
+&lt;div id="t-<b>n</b>" bid="<b>swid</b>" class="thing <b>type</b>-thing" p_<b>m</b> >
+&lt;div id="s-<b>n</b>" class="thingname <b>type</b>" t_<b>m</b> > tilename &lt;/div>
 <b>Loop i = 1 to N (</b>
   &lt;div id="a-<b>n</b>-<b>subitem[i]</b>" class="<b>type names[i] {subitem[i]} {status[i]}</b>" >
     content {status[i]}
@@ -918,6 +941,15 @@ variable is the type of the thing, such as switch, switchlevel, contact,
 thermostat, weather, or piston. Third, everything 
 inside of curly backets { } is optional and may not be present at all.
 The rules for what shows up in the file and what doesn't are as follows:<br/><br/>
+
+This template now includes a unique integer number prefixed with "p_"
+where "m" is correlated with the native SmartThings ID number. 
+The latter is a long complex string so it is probably easier 
+to style HP using the shorter p_ number. This "p_" number is used
+in the customtile.css file to provide the automatic customizations.
+
+The title bar also includes a special class tag starting with "t_" and ending 
+with "m" where "m" is a unique integer correlated with the ST id number. 
 
 The {names[i]} parameter included in the class name 
 represents the first three whole words taken from the name of
@@ -949,8 +981,8 @@ The same "switch" word also existed as a sub-item in the switch thing
 but it didn't get listed twice because the sub-item matched the type
 so it was skipped.<br /><br />
 
-An important side-note about switchlevel things. The level
-sub-item is rendered as multi-part content. Each level sub-item is block
+An important side-note about switchlevel and bulb things. The level
+sub-item is rendered as multi-part content. Each level sub-item block
 looks as follows:
 
 <blockquote><pre>
@@ -982,8 +1014,10 @@ this unique number by inspecting the visible thing in your browser or
 by revealing the source code. Warning - the screen will be very messy
 if you use the source code method. Once you know this number you can
 style any specific sub-item using "#a-n-subitem[i]" or you can style
-the entire tile using "#t-n". Note that this is not a "div" based
-styling but an "id" based styling in CSS.
+the entire tile using "#t-n" or "div.p_m" where "m" is the id number. 
+Note that the first option is an "id" based styling in CSS and the id
+can change as you add and remove devices. The div.p_m is a better approach
+because it will be more stable as you add and remove items.
 
 <h2>Renaming, Adding and Deleting Pages</h2>
 
@@ -1044,7 +1078,7 @@ The file looks like this.
     "LivingRoom":[0,2,5,11,12,29,32,41,45,52,53,58,59,76,78,82,84,91,92],
     "FamilyRoom":[1,27,30,34,39,42,54,57,83,88,99],
     "Outside":[7,14,20,23,33,35,36,37,38,46,56,61,65,78,91,118,119,169,170],
-    "Office":[10,44,80,101,131],
+    "Office":[10,[44,-25,35],80,101,131],
     "Bedrooms":[24,28,33,17,43,48,51,56,85,86,89,90,167],
     "Music":[60,63,64,68,70,99,100,101,166],
     "Thermostats":[102,167,168]
@@ -1070,7 +1104,11 @@ The will show in sorted numerical order. The numbers in the second part
 are the tiles shown on each page. These tiles are also established
 in the web app so need not be adjusted here manually. The only important
 thing is to list a room name in this section for every name listed
-in the first section.
+in the first section. Finally, each item in the "things" list can be a single
+integer or an array of three integers. If the latter, the last two integers
+are offsets where the icon is physically displayed. This is normally established
+dynamically when tiles are dragged around screen but the user is free to edit
+these in the hmoptions.cfg file if wanted.
 
 
 Important!!! Please be sure to confirm that your uploaded
@@ -1241,6 +1279,14 @@ skips the autotype logic in the code. You will probably not notice the differenc
 Of course in all of these examples you have to supply the full and
 correct id number instead of the place-holders shown.<br /><br />
 
+Another option is to provide tile numbers that match the "p_m" values
+and the code will lookup the complicated "id" nubers noted above. This is now
+the preferred approach. So rewriting the first example, we would have:
+
+<blockquote><pre>
+yoururl/housepanel.php?useajax=doaction?tile=12&amp;value=on&amp;attr=40
+</pre></blockquote>
+
 Thermostat temperatures can be modified similarly as shown below:
 
 <blockquote><pre>
@@ -1261,11 +1307,7 @@ More complex things return longer json strings. For example, a lock thing when
 queried using doquery will return something that looks like:
 
 <blockquote><pre>
-{"battery":83,"lock":"locked","codeChanged":"1 deleted",
-"lockCodes":"{\"3\":\"blahblah\",\"5\":\"blah2\",\"4\":\"blah3\"}",
-"scanCodes":"Complete","codeLength":null,"maxCodes":30,
-"maxCodeLength":null,"minCodeLength":null,"codeReport":"1",
-"checkInterval":3600,"DeviceWatch-DeviceStatus":null}
+{"battery":83,"lock":"locked"}
 </pre></blockquote>
 
 Thermostats will return the following type of result:
