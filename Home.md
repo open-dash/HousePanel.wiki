@@ -1,12 +1,13 @@
 <h1>House Panel</h1>
 <p>House Panel Open Source Web App for SmartThings<br/>
 <i>Ken Washington (@kewashi)  (c) 2017</i></p>
-<i>Version 1.47 19 Jan 2018</i>
+<i>Version 1.62 as of June 10, 2018</i>
 
 <h1>Introduction</h1>
 HousePanel (HP) is the highly customizable open source
 web application dashboard for accessing and
-controlling a SmartThings equipped smart home from a Tablet, Computer, or even Smart Phone.
+controlling a SmartThings or Hubitat equipped smart home from a Tablet, 
+Computer, or even Smart Phone.
 HousePanel is the primary app of the 
 <a href="http://open-dash.com">Open-Dash</a> open source community.<br/><br/>
 
@@ -28,22 +29,33 @@ then you should read the final section of this Wiki on Advanced Applications of 
 HousePanel can display and/or control most types of things in the 
 SmartThings ecosystem, including:
 <ul>
-    <li>switches <li>dimmers <li>bulbs <li>lights 
-    <li>momentary buttons <li>contact sensors
-    <li>doors <li>thermostats <li>Temperature sensors <li>locks 
-    <li>motion sensors <li>water sensors <li>valves
+    <li>switches 
+    <li>dimmers 
+    <li>bulbs 
+    <li>lights 
+    <li>momentary buttons 
+    <li>contact sensors
+    <li>doors 
+    <li>locks 
+    <li>thermostats 
+    <li>Temperature sensors 
+    <li>motion sensors 
+    <li>water sensors 
+    <li>valves (sprinklers)
+    <li>customizable frames
 </ul>
 
 A number of special tiles are also supported, including: 
 <ul>
-<li>blanks 
-<li>clock
-<li>images
-<li>mode
-<li>routines
-<li>weather
-<li>WebCoRE pistons,
-<li>Video (experimental)
+    <li>Smart Home Monitor
+    <li>blanks 
+    <li>clock
+    <li>images
+    <li>mode
+    <li>routines
+    <li>weather
+    <li>WebCoRE pistons,
+    <li>Video (experimental)
 </ul>
 
 Images can be any still or dynamically updated graphic that can be referenced
@@ -127,7 +139,7 @@ not tested HousePanel on IIS but it should work fine.<br /><br/>
 <h3>Option 3 - Raspberry Pi</h3>
 This is by far my favorite and the strongly preferred option. 
 Raspberry Pi single board hobby computers are perfect
-for projects like HousePanel. This is because take up very little space, use a small amount of energy,
+for projects like HousePanel. This is because they take up very little space, use a small amount of energy,
 and they are relatively easy to configure. Unlike a dedicated computer, a Raspberry Pi can be neatly tucked
 away just about anywhere and go un-noticed. To use this option you will need to first of all own a Raspberry Pi
 and you will need to know how to manipulate it and program it. There are many web tutorials out there
@@ -199,13 +211,20 @@ web that can help you troubleshoot this and get it working before you proceed.
 
 <h2>Installing the HousePanel Application</h2>
 
-<h3>Install and Configure HousePanel.groovy</h3>
-Start with installing the HousePanel.groovy file in your SmartThings smartapp IDE repository.
+<h3>Install and Configure SmartApp groovy file(s)</h3>
+There are two groovy files that are used operate HousePanel - one for SmartThings
+and one for Hubitat. The SmartThings version is call HousePanel.groovy
+and it should be installed into your SmartThings smartapp IDE repository.
+The Hubitat version is called HousePanelHubitat.groovy and it should be
+installed into your Hubitate IDE on your local LAN.
+
+<ul>SmartThings - HousePanel.groovy</ul>
 Unfortunately I was not able to get the SmartThings IDE option to work with my account
 so you will have to install this manually. 
 First, go to the Open-Dash GitHub account at 
-<a href="http://github.com/open-dash/HousePanel">http://github.com/open-dash/HousePanel</a>
+<a href="https://github.com/open-dash/HousePanel">https://github.com/open-dash/HousePanel</a>
 and open the HousePanel.groovy file.
+
 With this file open click on the "raw" icon in the upper right corner.
 This will open a window showing just the "raw" lines of code. Copy the entire file
 to the clipboard using Control-A or Command-A on mac, then Control-C or Command-C on a mac.
@@ -232,12 +251,34 @@ CLIENT_SECRET.
 These values are important and must be copied and saved for use in the
 next step when you are configuring your web server.
 
+<ul>Hubitat HousePanelHubitat.groovy</ul>
+HousePanel now supports Hubitat with or without SmartThings. If you are
+a Hubitat user, you will need to install the HousePanelHubitat.groovy
+file into the app section of the Hubitat webpage API. To do this,
+go to the Open-Dash GitHub account at 
+<a href="https://github.com/open-dash/HousePanel">https://github.com/open-dash/HousePanel</a>
+and open the HousePanelHubitat.groovy file. With this file open click 
+on the "raw" icon in the upper right corner.
+This will open a window showing just the "raw" lines of code. Copy the entire file
+to the clipboard using Control-A or Command-A on mac, then Control-C or Command-C on a mac.
+Navigate back to your Hubitat IDE on your local LAN. 
+Create a new App "from code" and name it HousePanel.groovy.
+DO NOT name it HousePanelHubitat.groovy. In the blank window that opens, paste
+the code that you copied to the clipboard here using Control-V or Command-V
+on a mac. Then select Save.
+
+Note that you can install either the SmartThings or Hubitat apps or both of them. They
+play nice with each other so you can use both together or one or the other. This feature
+is a great way to make a gradual transition from SmartThings over to Hubitat.
+
+<br/><br/>
+
 <h3>Install PHP Code on Web Server</h3>
 In this step you will install the PHP application by copying the
 files from the following GitHub into a directory of your choice:
 <blockquote>
     <pre>
-    <a href="http://github.com/open-dash/HousePanel">http://github.com/open-dash/HousePanel</a>
+    <a href="https://github.com/open-dash/HousePanel">https://github.com/open-dash/HousePanel</a>
     </pre>
 </blockquote>
 A typical place would be in its own directory called /housepanel. Be sure 
@@ -249,21 +290,31 @@ and then clone it down to your local PC or mac if you are familiar with using Gi
 If you are using Git on your local PC I recommend this approach since it
 will allow you to make local edits and pull requests for any improvements
 you want to be considered. As a bonus, if you are using NetBeans editor
-that editor talks nicely to Git to tell you want edits have been made
+that editor talks nicely to Git to tell you what edits have been made
 using visual cues.<br/><br/>
 
 The final install step is to edit the file named "clientinfo.php"
 This file has placeholder data in it for your CLIENT_ID and CLIENT_SECRET 
 constants that must be obtained from your installation of housepanel.groovy.
-You will find that information in the SmartThings IDE as described
-in the previous section. The clientinfo.php file will look like this:
+You will find that information in the SmartThings and/or Hubitat IDE's as
+described in the previous sections.
+The clientinfo.php file will look like this:
 
 <blockquote><pre>
 &lt;?php
+define('TIMEZONE', 'America/Detroit');
 define('CLIENT_ID', 'a1b23aa1-a123-123a-b12c-12345abc1234');
 define('CLIENT_SECRET', 'a123456a-bc12-1212-123a-a12312312312');
 define('ST_WEB','https://graph.api.smartthings.com');
-define('TIMEZONE', 'America/Detroit');
+
+// define these to use a locally hosted Hubitat hub
+// the first is the Host IP number or name
+// the ID should replace ## and can be obtained from your hubitat login page
+// if you don't have a hubitat hub leave these set to false
+//define('HUBITAT_HOST',"http://192.168.1.50");
+//define('HUBITAT_ID',"##");
+//define('HUBITAT_ACCESS_TOKEN',"1234blahblahblah");
+
 // provide the access_token and endpt values below if your browser does not support cookies
 // this can also be used to skip the authentication step if you are operating in a secure internal environment
 // *** WARNING *** do not do this if your website is exposed to the world and discoverable via search
@@ -274,18 +325,33 @@ define('TIMEZONE', 'America/Detroit');
 define('USER_ACCESS_TOKEN',FALSE);
 define('USER_ENDPT',FALSE);
 define('USER_SITENAME',FALSE);
+
 </pre></blockquote>
 
-You must put your own CLIENT_ID and CLIENT_SECRET information into
-this file and then re-upload it to your web server. Note that the
-information in the above sample is fake data and will not work
-without being changed to include your real OAUTH2 information. Again,
-you find this information in Step 2 above in your SmartThings IDE.<br/><br/>
+The first parameter to set is TIMEZONE to reflect where your house 
+is located. The times displayed will always be shown in this time zone.<br /><br />
+
+If you are using SmartThings, you must put your own 
+CLIENT_ID, CLIENT_SECRET, and ST_WEB information into
+this file and then re-upload it to your web server.
+This information is obtained from the ST IDE where you uploaded
+the HousePanel.groovy app and enabled OAUTH2.<br /><br />
 
 The ST_WEB variable can also be changed here if your IDE is at a different location
-which will be the case if you are in Europe. The TIMEZONE can also be updated in
-this file to reflect where your house is located. The times displayed will
-always be shown in this time zone.<br/><br/>
+which will be the case if you are in Europe. If you are running a Hubitat-only installation these parameters
+can be set to false in this file. If that is the case the Hubitat
+parameters described below must be defined.<br /><br />
+
+The information in the above sample is fake data and will not work
+without being changed to include your real OAUTH2 information. Again,
+you find this information in Step 2 above in your SmartThings IDE. 
+<br/><br/>If you are not using SmartThings just put false here and ignore the rest.<br/><br/>
+
+If you want HousePanel to read your Hubitat devices, you must provide
+valid values for the following parameters: 
+HUBITAT_HOST, HUBITAT_ID, and HUBITAT_ACCESS_TOKEN. These are obtained
+from the Hubitat webpage on your mobile. The only tricky one is the last one
+which is displayed once you activate Hubitat..<br/><br/>
 
 For now you can ignore the last three variables. These will be discussed
 later when we explain how to customize HousePanel or how to use it as
@@ -315,14 +381,17 @@ directory where you installed the HousePanel files.
 
 <h3>Final Check</h3>
 If you have made it this far, you are ready to do an initial test. Before
-you do, let's review things to confirm that you have the following set up. If
+you do, let's review things to confirm that you have the following set up.
+A lot of people have forgotten the cURL step, so don't forget that. If
 you are missing anything, you should go back to the relevant section
 and complete that step:<br/><br/>
 <ul>
     <li>Web server set up with PHP configured
     <li>Confirmed that cUrl is activated in your PHP
-    <li>HousePanel.groovy installed in your SmartThings IDE with OAUTH2 activated
-    <li>clientinfo.php file updated to include your CLIENT_ID and CLIENT_SECRET real information
+    <li>either... HousePanel.groovy installed in your SmartThings IDE with OAUTH2 activated
+    <li>and/or... HousePanelHubitat.groovy installed in your Hubitat IDE with OAUTH2 activated
+    <li>either... clientinfo.php file includes your CLIENT_ID, CLIENT_SECRET, and ST_WEB for SmartThings
+    <li>and/or... clientinfo.php file includes HUBITAT_HOST, HUBITAT_ID, and HUBITAT_ACCESS_TOKEN for Hubitat
     <li>open-dash/HousePanel files uploaded to its own directory on your web server
     <li>the directory above configured to read/write using "chmod 777 yourdirectory"
     <li>Web browser with javascrpt and cookies enabled
@@ -336,7 +405,9 @@ Microsoft Edge (on a Windows 10 PC),
 IE 11 (on a Windows 7 and Windows 10 PC), 
 Safari (on a Mac and iPhone), and Fully Kiosk Browser (on PC and an
 Android tablet). All have been confirmed to work but others options are
-likely to work as well. Chrome and Edge appear
+likely to work as well. Fire tablets work as well but videos don't reload.<br /><br />
+
+Chrome and Edge appear
 to work best and are fastest. Before testing make sure Cookies and Javascript are enabled.
 Browse to the web server that you installed in the first step and the directory
 where you stored HousePanel. Using the same name examples we have been using
@@ -347,17 +418,19 @@ throughout this guide, that would be:
 </pre></blockquote>
 
 If all goes well, HousePanel will launch and display an authentication challenge.
-If this happens, congratulations - you are ready to proceed.
+If this happens, congratulations - you are ready to proceed. If you are using
+a Hubitat only installation there is nothing else to do. All supported devices
+will just simply show up as options to include. I highly recommend not enabling
+Hubitat until you have first authenticated SmartThings. Otherwise you will not
+get a prompt to authenticate ST - instead HP will just show you want you have
+on the Hubitat side. You can always re-authenticate later but that doesn't always
+work so it is best to get the ST side set up first.
 
 <h1>Running HousePanel</h1>
 
-<h2>First Time Launch - Authenticating</h2>
+<h2>SmartThings First Time Launch - Authenticating</h2>
 
-When you first run HP it should look something like:<br/>
-
-[[TODO: Authentication image]]
-
-If you have used other Web-based SmartThings apps this should look familiar
+If you have used other Web-based SmartThings apps HousePanel should look familiar
 to you. This is where you provide your credentials. This should be the
 same username and password that you use to access the SmartThings Web IDE
 and your account online. It is this authentication step that prevents anyone
