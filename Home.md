@@ -1,7 +1,7 @@
 <h1>House Panel</h1>
 <p>House Panel Open Source Web App for SmartThings<br/>
 <i>Ken Washington (@kewashi)  (c) 2017</i></p>
-<i>Version 1.62 as of June 10, 2018</i>
+<i>Version 1.75 as of August 7, 2018</i>
 
 <h1>Introduction</h1>
 HousePanel (HP) is the highly customizable open source
@@ -33,16 +33,15 @@ SmartThings ecosystem, including:
     <li>dimmers 
     <li>bulbs 
     <li>lights 
-    <li>momentary buttons 
-    <li>contact sensors
+    <li>momentary buttons
+    <li>contact
     <li>doors 
     <li>locks 
     <li>thermostats 
-    <li>Temperature sensors 
+    <li>temperature sensors 
     <li>motion sensors 
     <li>water sensors 
     <li>valves (sprinklers)
-    <li>customizable frames
 </ul>
 
 A number of special tiles are also supported, including: 
@@ -54,13 +53,20 @@ A number of special tiles are also supported, including:
     <li>mode
     <li>routines
     <li>weather
+    <li>iFrame web pages
     <li>WebCoRE pistons,
-    <li>Video (experimental)
+    <li>video
+    <li>custom
 </ul>
 
 Images can be any still or dynamically updated graphic that can be referenced
 via the Internet in the CSS file. Blanks are spacers and can take any form or size, giving the user
-maximum flexibility in the layout of the pages.<br/><br/>
+maximum flexibility in the layout of the pages. A relatively new capability
+of HP is the ability to include user-defined iFrame tiles. These are tiles
+that can contain any content from anywhere on the web using iFrame browser capabilities.
+To use this feature you will need to create a local "html" file with your
+desired iFrame content.
+<br/><br/>
 
 A very important feature of HousePanel is the Tab layout. All controllable things are presented on one
 of several Tabs that can be quickly swapped in and out of view. This uses the tabbed display capability
@@ -71,8 +77,9 @@ the number of pages used. The default is 6 pages and each page has a fixed name.
 easily renamed from within the web app. We will show how to do this later.<br /><br />
 
 Finally, for advanced users HousePanel is a highly flexible API that can
-serve as a web service to access your smart home devices from anywhere. This feature
-requires users to make intelligent decisions about the tradeoff between ease of
+serve as a web service to access your smart home devices from anywhere. 
+This only works for SmartThings items and is ignored for Hubitat connected devices.
+This feature requires users to make intelligent decisions about the tradeoff between ease of
 use and security. By default, using this capability requires each API call to include multiple
 fairly complex URL-encoded security codes. HP can be set up to override
 this by hard coding these codes into the configuration file. Instructions for doing this
@@ -80,9 +87,9 @@ are in the advanced section of this Wiki.
 
 <h2>Requirements - What You Need to Use HousePanel</h2>
 HousePanel is a web application written in PHP and Javascript that is 
-paired with a SmartThings SmartApp written in the Groovy language. 
+paired with a SmartThings and/or Hubitat SmartApp written in the Groovy language. 
 To use Housepanel you will need a modern browser with Javascript support.
-Obviously you will also need a SmartThings
+Obviously you will also need a SmartThings and/or Hubitat
 account with owner access. You will also need to have owner access to a web
 server of some type capable of hosting PHP applications. You should also have
 access to a good CSS editor that you will use to make custom changes to your
@@ -98,7 +105,7 @@ I also find the color code preview plugin to be useful for picking colors easily
 
 <h2>Server Options and Instructions</h2>
 
-<h3>Option 1 - A public facing hosted web server</h3>
+<h3>Option 1 (not recommended) - A public facing hosted web server</h3>
 This option is perhaps the simplest and provides the most flexibility, but less security and speed than
 the other two options below. To use this option you need to simply create a directory on the server
 that hosts your public-facing web pages, such as "housepanel". For the purposes of this documentation
@@ -107,7 +114,7 @@ but the easiest is probably using a full-featured FTP program. An important step
 is to set the permissions of that directory to enable write access. How this is done depends a lot on
 what type of server you are using. Most public web servers are Linux and Apache based in which case
 you can use chmod 777 on the directory. Some FTP programs will support this, others won't. You may need
-to use the file browser function of your web hosting service to change the permissions to "666" which means
+to use the file browser function of your web hosting service to change the permissions to "777" which means
 the owner, groups, and the world can read and write to the folder.<br/><br/>
 
 <h3>Option 2 - Dedicated computer on your LAN</h3>
@@ -115,7 +122,7 @@ This option has great flexibility and speed as well as more security
 over a public facing web server. It is more secure because it runs on 
 your LAN and is typically not exposed to the Internet. Your home
 router shields all computers from the Internet from outside access 
-unless you bypass that usin either DMZ or port forwarding. The 
+unless you bypass that using either DMZ or port forwarding. The 
 disadvantage is you can't access this server unless you are at home 
 and on the same network. This can be a big restriction but many people 
 don't control their smart homes using a panel when they are away, so 
@@ -123,7 +130,7 @@ I personally don't think this is a major limitation. To use this option
 you will need to have a web server installed on your dedicated computer, 
 and you will need to leave that computer on at all times that you want 
 the panel to work. Instructions for installing Apache on a
-dedicated home PC or Mac can be found at http://www.apache.org <br /><br/>
+dedicated home PC or Mac can be found at http://www.apache.org <br/><br/>
 
 You will then need to install PHP on your web server and enable cUrl. 
 Instructions for doing this are beyond the scope of this Wiki. You 
@@ -134,9 +141,9 @@ HousePanel. Since this is a local computer you can do this using standard
 methods for your local computer. On a PC this involves right-clicking on the directory and setting
 permissions. But first you will need to create the directory within your web hosting area.
 For example, make a directory called "housepanel" under c:\htdocs on a standard Apache install. I have
-not tested HousePanel on IIS but it should work fine.<br /><br/>
+not tested HousePanel on IIS but it should work fine.<br/><br/>
 
-<h3>Option 3 - Raspberry Pi</h3>
+<h3>Option 3 - Raspberry Pi (Best Option)</h3>
 This is by far my favorite and the strongly preferred option. 
 Raspberry Pi single board hobby computers are perfect
 for projects like HousePanel. This is because they take up very little space, use a small amount of energy,
@@ -171,6 +178,7 @@ Enter the next several lines to install the Apache and PHP applications onto the
 sudo apt-get update
 sudo apt-get -y upgrade
 sudo apt-get -y install apache2 php5 php5-gd wiringpi raspi-gpio rpi-update --fix-missing
+sudo apt-get -y install curl
 sudo rpi-update
 </pre></blockquote>
 
@@ -178,10 +186,13 @@ Next, you need to configure PHP to use cUrl. This should be on by default,
 but check php.ini to be sure.
 Look for your php.ini file and then edit it using nano or vim. Within php.ini
 search for "curl". You should find a line that loads the curl library. Sometimes
-that line is commented out with a "#" in the first column. If you have that
-activate the loading of the curl library by uncommenting that line.<br/><br/>
+that line is commented out with a "#" in the first column. If your file has this,
+activate the loading of the curl library by uncommenting that line. 
+Finally, restart Apache using:<br/><br/>
 
-Finally, restart Apache using sudo service apache2 restart
+<blockquote><pre>
+sudo service apache2 restart
+</pre></blockquote>
 
 <h2>Testing your PHP Web Server</h2>
 Before proceeding I highly recommend that you test your web server
@@ -212,7 +223,7 @@ web that can help you troubleshoot this and get it working before you proceed.
 <h2>Installing the HousePanel Application</h2>
 
 <h3>Install and Configure SmartApp groovy file(s)</h3>
-There are two groovy files that are used operate HousePanel - one for SmartThings
+There are two groovy files that are used to operate HousePanel - one for SmartThings
 and one for Hubitat. The SmartThings version is call HousePanel.groovy
 and it should be installed into your SmartThings smartapp IDE repository.
 The Hubitat version is called HousePanelHubitat.groovy and it should be
@@ -270,8 +281,11 @@ on a mac. Then select Save.
 Note that you can install either the SmartThings or Hubitat apps or both of them. They
 play nice with each other so you can use both together or one or the other. This feature
 is a great way to make a gradual transition from SmartThings over to Hubitat.
-
-<br/><br/>
+The Hubitat app has an option for using only Hubitat that you can select when
+you add the instance of the app to the Hubitat system. This means the ST auth flow
+will be skipped. When a HousePanel app instance is created the credentials for Hubitat
+will also be automatically pushed to the web app. This only works if your web app
+is up and running already, so you should do the next step first. <br/><br/>
 
 <h3>Install PHP Code on Web Server</h3>
 In this step you will install the PHP application by copying the
@@ -293,10 +307,13 @@ you want to be considered. As a bonus, if you are using NetBeans editor
 that editor talks nicely to Git to tell you what edits have been made
 using visual cues.<br/><br/>
 
-The final install step is to edit the file named "clientinfo.php"
-This file has placeholder data in it for your CLIENT_ID and CLIENT_SECRET 
-constants that must be obtained from your installation of housepanel.groovy.
-You will find that information in the SmartThings and/or Hubitat IDE's as
+Earlier versions of HousePanel required the creation of
+a file named "clientinfo.php".  This file will still be used if created
+but it is no longer required, so you can skip this section. If you proceed
+and create this file, it will supercede any parameters you provide in the app.
+The clientinfo.php file is where you can provide your CLIENT_ID and CLIENT_SECRET 
+constants from the installation of housepanel.groovy.
+You will find that information in the SmartThings IDE as
 described in the previous sections.
 The clientinfo.php file will look like this:
 
@@ -389,7 +406,7 @@ and complete that step:<br/><br/>
     <li>Web server set up with PHP configured
     <li>Confirmed that cUrl is activated in your PHP
     <li>either... HousePanel.groovy installed in your SmartThings IDE with OAUTH2 activated
-    <li>and/or... HousePanelHubitat.groovy installed in your Hubitat IDE with OAUTH2 activated
+    <li>and/or... HousePanelHubitat.groovy installed in your Hubitat IDE with OAUTH2 optionally activated
     <li>either... clientinfo.php file includes your CLIENT_ID, CLIENT_SECRET, and ST_WEB for SmartThings
     <li>and/or... clientinfo.php file includes HUBITAT_HOST, HUBITAT_ID, and HUBITAT_ACCESS_TOKEN for Hubitat
     <li>open-dash/HousePanel files uploaded to its own directory on your web server
@@ -420,11 +437,12 @@ throughout this guide, that would be:
 If all goes well, HousePanel will launch and display an authentication challenge.
 If this happens, congratulations - you are ready to proceed. If you are using
 a Hubitat only installation there is nothing else to do. All supported devices
-will just simply show up as options to include. I highly recommend not enabling
-Hubitat until you have first authenticated SmartThings. Otherwise you will not
-get a prompt to authenticate ST - instead HP will just show you want you have
-on the Hubitat side. You can always re-authenticate later but that doesn't always
-work so it is best to get the ST side set up first.
+will just simply show up as options to include. If you selected Hubitat only
+then you will not get a prompt to authenticate ST; instead HP will just show your things
+on the Hubitat side. The authentication page is where you will provide the
+CLIENT_ID and CLIENT_SECRET information from the SmartThings OAUTH settings.
+Once these are provided, the app will redirect you to SmartThings to authenticate.
+Note that if you provided a clientinfo.php file, these values will be pre-populated.
 
 <h1>Running HousePanel</h1>
 
@@ -451,10 +469,7 @@ a list of your hubs. Select which hub you want to associate with HP. Most
 people only have 1 hub so there isn't any decision to make here, but you will
 still need to explicitly click on the one hub that you have. I have two hubs
 so in my case I have to pick the one that I want to control. Anyway, after you
-click on the hub, all of the supported things will be shown in a list that
-looks something like this:<br/><br/>
-
-[[TODO: include image]]<br/><br/>
+click on the hub, all of the supported things will be shown in a list.<br/><br/>
 
 This is where you select which things you want HousePanel to have the
 option of displaying and controlling. <strong>IMPORTANT!!</strong> I am saying the
@@ -664,7 +679,7 @@ If you want to change the background image just provide your custom image
 and upload it to your server and refer to it in the above section of the CSS.
 
 <h3>Default Thing Styling</h3>
-All things displayed in HousePanel inherit the syling tied to the
+All things displayed in HousePanel inherit the styling tied to the
 &lt;div class="thing"> tag style. 
 The default should look something like this:<br/>
 
@@ -674,16 +689,16 @@ div.thing {
     margin: 3px;
     text-align: center;
     vertical-align: top;
-    border-top: 0px solid #cccccc; 
-    border-right: 0px solid #cccccc;
-    border-bottom: 0px solid #ffffff; 
-    border-left: 0px solid #ffffff;
+    border-top: 2px solid #999999; 
+    border-right: 2px solid #333333;
+    border-bottom: 2px solid #333333; 
+    border-left: 2px solid #999999;
     background-color: rgba(0, 51, 204, 0.6);
     box-shadow: 2px 2px 7px black;
-    color: #eeeeee;
+    color: rgba(250, 250, 250, 1);
     cursor: default;
-    width: 120px; 
-    height: 160px;
+    width: auto; 
+    height: auto;
 }
     
 </pre></blockquote>
@@ -1094,19 +1109,13 @@ because it will be more stable as you add and remove items.
 
 <h2>Renaming, Adding and Deleting Pages</h2>
 
-Pages can be easily renamed from the Options page. While on any page
-scroll to the bottom and click on the Options button. This will bring
-up the matrix shown earlier. On this matrix, the room names listed 
-on the top row can be edited in-place by clicking or tapping on them.
-This will bring up a text box where you can type in any room name you want.
-It is strongly recommended that single word room names be used. This is
-because single room names simplify the class name framework for
-customizing each room. <br/><br/>
+Pages can be easily renamed from the main GUI page in Edit mode. 
+If you select Edit, each page tab will have a green and a red dot.
+Clicking the green dot will enable renaming the page. Clicking the
+red dot will delete the page upon confirmation.<br/><br/>
 
-Unfortunately there is presently no way to add or remove a room
-directly from the web interface of HousePanel. To add or delete rooms
-you must do so manually by editing the hmoptions.cfg file. You will find
-this file in the home directory of your HousePanel configuration. This
+Power users can also edit room names manually by editing the hmoption.cfg file. 
+You will find this file in the home directory of your HousePanel configuration. This
 file is a direct write of the room options in "json" format so care must
 be taken to ensure that your edited file follows 
 strict "json" formatting rules. Note that this file will not exist on
@@ -1115,7 +1124,9 @@ dynamically generated by HousePanel when you run it for the first time
 and it is updated every time you make an edit to the options. So download
 the file and load it into your favorite editor. You will see the names
 of the rooms listed in two places. You will need to make your desired room changes
-in both places. When done, save the file and re-upload it to your server.<br/><br/>
+in both places. When done, save the file and re-upload it to your server.
+Make sure you update the permissions of this file after uploading to enable
+writing privileges as described earlier.<br/><br/>
 
 The file looks like this. 
 
@@ -1161,25 +1172,16 @@ The file looks like this.
   "kiosk":"false"
 }    
 </pre></blockquote>
-    
+
+Actually, the "things" section now looks far more intimidating becuase it has
+tile location and custom names in each item. If you don't know how to preserve
+this then you should just stick with using the visual editor.
 The part not shown and represented by "..." is a long list of things with their
 corresponding unique SmartThings ID's. These should not be edited manually.
-It may be interesting to note that these integers are the "n" values
-shown in the customized unique styling section discussed above.
-The room sections at the front and end of the files are what
-you need to edit to customize your rooms configuration. 
-When changing these rooms the names can be any single word you want.
-The number listed after the : indicates the order in which the room is shown.
-This order can be manipulated in the graphical web app as previously
-discussed so it is not necessary to edit these numbers here.
-All that is important is that you list them with unique numbers.
-The will show in sorted numerical order. The numbers in the second part
-are the tiles shown on each page. These tiles are also established
-in the web app so need not be adjusted here manually. The only important
-thing is to list a room name in this section for every name listed
-in the first section. Finally, each item in the "things" list can be a single
-integer or an array of three integers. If the latter, the last two integers
-are offsets where the icon is physically displayed. This is normally established
+Finally, each item in the "things" list can be a single
+integer or an array of four integers plus a string. If the latter, the next two integers
+are offsets where the icon is physically displayed, the last integer is the z-index
+and the string is the custom tile name. This is normally established
 dynamically when tiles are dragged around screen but the user is free to edit
 these in the hmoptions.cfg file if wanted.
 
