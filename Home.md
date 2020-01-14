@@ -1,19 +1,21 @@
 <h1>House Panel</h1>
-<p>House Panel Open Source Web App for SmartThings<br/>
-<i>Ken Washington (@kewashi)  (c) 2017</i></p>
-<i>Version 1.75 as of August 7, 2018</i>
+<p>HousePanel Dashboard for SmartThings and Hubitat<br/>
+<i>Ken Washington (@kewashi)  (c) 2017 - 2020</i></p>
 
-This wiki is out of date. Current up to date documentation is being maintained on the integrated github webpage located here:
+This wiki is out of date. Current up to date documentation is being maintained on the 
+HousePanel home page located at:
 
-<a href=“https://kewashi.github.io/HousePanel/“>https://kewashi.github.io/HousePanel/</a>
+<a href=“http://www.housepanel.net“>http://www.housepanel.net/</a>
 
 <h1>Introduction</h1>
 HousePanel (HP) is the highly customizable open source
 web application dashboard for accessing and
 controlling a SmartThings or Hubitat equipped smart home from a Tablet, 
 Computer, or even Smart Phone.
-HousePanel is the primary app of the 
-<a href="http://open-dash.com">Open-Dash</a> open source community.<br/><br/>
+HousePanel is no longer associated with the OpenDash community; however,
+you can for now still download the app from the OpenDash github site.
+This may change so users are encouraged to use the main HousePanel github
+instead located in the @kewashi account on GitHub.<br/><br/>
 
 HP is designed to give the user full control over the look and feel of their panel controller.
 It does require some effort to install and configure, but once set up, making fine tunings
